@@ -84,17 +84,37 @@ npx prisma studio
 
 ブラウザ上でデータベースの中身を直接確認・編集できます。
 
-## デプロイ(Vercel想定)
+## デプロイ(Vercel)
 
-1. GitHubリポジトリをVercelに連携します。
-2. Vercelのプロジェクト設定で、環境変数 `DATABASE_URL` を設定します(例: `file:./dev.db`)。
-3. Build Commandを以下のように設定し、デプロイ時にマイグレーションを適用します。
+このリポジトリには `vercel.json` を同梱しており、Vercelにリポジトリをインポートするだけで以下が自動設定されます。
 
-   ```bash
-   npx prisma migrate deploy && npm run build
-   ```
+```jsonc
+{
+  "buildCommand": "npx prisma migrate deploy && npm run seed && next build",
+  "installCommand": "npm install"
+}
+```
 
-> **注意:** SQLiteはファイルベースのデータベースのため、Vercelのようなサーバーレス環境ではデプロイのたびにファイルシステムがリセットされ、書き込んだデータは永続化されません。本番運用する場合は、Turso・LibSQL・PostgreSQL(Vercel PostgresやNeonなど)といった永続的なデータベースへの切り替えを推奨します。その場合は `prisma/schema.prisma` の `datasource` を対象のDBに合わせて変更し、`npx prisma migrate deploy` でスキーマを反映してください(FTS5はSQLite固有の機能のため、他DBに移行する場合は検索実装 (`lib/search.ts`) も見直してください)。
+手順:
+
+1. [vercel.com](https://vercel.com/) で「Add New... → Project」からこのGitHubリポジトリをインポートします。
+2. 環境変数 `DATABASE_URL` を `file:./dev.db` に設定します。
+3. そのままDeployすれば、ビルド時にマイグレーション適用とサンプルデータ投入(`npm run seed`)が行われ、公開URLが発行されます。
+
+### SQLiteをVercel(サーバーレス)で使う仕組みと注意点
+
+Vercelのサーバーレス関数はデプロイ後ファイルシステムが読み取り専用になり、通常SQLiteのようなファイルベースDBは使えません。このプロジェクトでは、
+
+- ビルド時(`vercel.json` の `buildCommand`)に `prisma/dev.db` を生成・データ投入し、
+- `next.config.ts` の `outputFileTracingIncludes` でそのファイルを各サーバーレス関数のバンドルに含める
+
+ことで、**読み取り専用のデモDB** として動作させています。本サイトはブラウザ側からの書き込み(検索・閲覧のみ)を行わないため、これで問題なく動作します。
+
+ただし以下の点にご注意ください。
+
+- デプロイ後に管理画面などからデータを追記・編集する用途には使えません(書き込みは反映されず、次回デプロイ時にリセットされます)。
+- 成分データを更新したい場合は、`npm run seed` / `npm run import` の内容(または投入するCSV)を変更してから再デプロイしてください。
+- 本格的に書き込みが必要な運用にする場合は、Turso・LibSQL・PostgreSQL(Vercel PostgresやNeonなど)といった永続的なデータベースへの切り替えを推奨します。その場合は `prisma/schema.prisma` の `datasource` を対象のDBに合わせて変更し、`npx prisma migrate deploy` でスキーマを反映してください(FTS5はSQLite固有の機能のため、他DBに移行する場合は検索実装 (`lib/search.ts`) も見直してください)。
 
 ## ディレクトリ構成
 
