@@ -28,9 +28,14 @@ model Ingredient {
   casNumber   String? // CAS番号
   categoryId  String?
   category    Category? @relation(fields: [categoryId], references: [id])
-  description String? // 効果・説明
-  safetyInfo  String? // 安全性情報
+  description String? // 効果・説明(簡易)
+  safetyInfo  String? // 安全性情報(公的な注意書き)
   source      String? // データ出典 (例: CosIng, オリジナル)
+  // 詳細解説ページ用の構造化コンテンツ(概要・仕組み・メリット・FAQ など)。
+  // 型定義は lib/ingredient-detail.ts の IngredientDetail を参照。
+  // CosIngからインポートしただけの成分は null のままで、詳細ページ側が
+  // フォールバック表示する。
+  detail      Json?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 

@@ -42,7 +42,9 @@ CSVを用意しなくても、すぐに動作確認できるようにサンプ�
 npm run seed
 ```
 
-`prisma/seed.ts` にカテゴリと成分のサンプルデータが定義されています。データはこのプロジェクト用に書き下ろしたオリジナルの説明文で、参考サイトの文章はコピーしていません。
+`prisma/seed.ts`(カテゴリ)と `prisma/sample-ingredients.ts`(成分)にサンプルデータが定義されています。データはこのプロジェクト用に書き下ろしたオリジナルの説明文で、参考サイトの文章はコピーしていません。
+
+成分詳細ページは、概要・仕組みの図解・メリット/注意点・肌質との相性・類似成分比較・FAQなど、`Ingredient.detail`(JSONカラム、型は `lib/ingredient-detail.ts` の `IngredientDetail`)に登録された内容をもとに表示します。CSVインポートした成分など `detail` が無いものは、`description` / `safetyInfo` を使ったシンプルな表示にフォールバックします。
 
 ## CSVインポート(CosIngデータの取り込み)
 
@@ -125,12 +127,15 @@ app/
   ingredient/[id]/page.tsx 成分詳細ページ
   search/page.tsx          検索結果ページ
 components/                UIコンポーネント
+  ingredient/                成分詳細ページ用(図解・カード・表など)
 lib/
   prisma.ts                Prisma Clientのシングルトン
   search.ts                FTS5を使った全文検索
+  ingredient-detail.ts      成分詳細コンテンツ(IngredientDetail)の型定義
 prisma/
   schema.prisma            DBスキーマ定義
-  seed.ts                  サンプルデータ投入スクリプト
+  seed.ts                  サンプルデータ投入スクリプト(カテゴリ)
+  sample-ingredients.ts     サンプル成分データ(詳細コンテンツ含む)
   categories.ts             カテゴリ定義・Function→カテゴリのマッピング
   migrations/               マイグレーション(FTS5仮想テーブル・トリガーを含む)
 scripts/
