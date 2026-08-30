@@ -1,7 +1,12 @@
 {
-  "buildCommand": "npx prisma migrate deploy && npm run seed && next build",
+  "buildCommand": "export DATABASE_URL=\"file:./dev.db\" && npx prisma migrate deploy && npm run seed && next build",
   "installCommand": "npm install",
   "env": {
     "DATABASE_URL": "file:./dev.db"
+  },
+  "build": {
+    "env": {
+      "DATABASE_URL": "file:./dev.db"
+    }
   }
 }
