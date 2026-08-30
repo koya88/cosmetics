@@ -1,0 +1,40 @@
+// Prisma schema for the cosmetic ingredients database
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String       @id @default(cuid())
+  name        String // 例: 保湿成分, 美白成分, 抗炎症成分
+  slug        String       @unique
+  description String?
+  ingredients Ingredient[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Ingredient {
+  id          String    @id @default(cuid())
+  name        String // 成分名(日本語/一般名)
+  inciName    String    @unique // INCI名
+  casNumber   String? // CAS番号
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  description String? // 効果・説明
+  safetyInfo  String? // 安全性情報
+  source      String? // データ出典 (例: CosIng, オリジナル)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@index([name])
+  @@index([inciName])
+}

@@ -1,0 +1,120 @@
+# 化粧品成分データベース
+
+化粧品に配合される成分を検索・カテゴリ別に閲覧できるデータベースサイトです。
+
+- 成分名・INCI名での全文検索(SQLite FTS5)
+- カテゴリ別一覧(保湿成分、美白成分、抗炎症成分 など)
+- 成分ごとの詳細ページ(効果・安全性情報)
+- 新着・更新順の成分一覧
+
+## 技術スタック
+
+- [Next.js](https://nextjs.org/)(App Router, TypeScript)
+- [Prisma](https://www.prisma.io/) + SQLite
+- SQLite FTS5 による全文検索
+- [Tailwind CSS](https://tailwindcss.com/)
+
+## セットアップ
+
+```bash
+npm install
+```
+
+初回セットアップ時、または `prisma/schema.prisma` を変更した後は、マイグレーションを適用してください。
+
+```bash
+npx prisma migrate deploy
+```
+
+## 開発サーバーの起動
+
+```bash
+npm run dev
+```
+
+[http://localhost:3000](http://localhost:3000) を開くとサイトを確認できます。
+
+## サンプルデータの投入
+
+CSVを用意しなくても、すぐに動作確認できるようにサンプル成分データ(12件)を用意しています。
+
+```bash
+npm run seed
+```
+
+`prisma/seed.ts` にカテゴリと成分のサンプルデータが定義されています。データはこのプロジェクト用に書き下ろしたオリジナルの説明文で、参考サイトの文章はコピーしていません。
+
+## CSVインポート(CosIngデータの取り込み)
+
+成分データは公的データベースである **[CosIng](https://ec.europa.eu/growth/tools-databases/cosing/)**(欧州委員会 化粧品成分データベース)からダウンロードして取り込むことができます。
+
+1. CosIng公式サイトの「Reference data」→「Annexes」(または「Export」)から、成分一覧のCSVファイルをダウンロードします。
+2. ダウンロードしたファイルをプロジェクト内の任意の場所(例: `data/cosing.csv`)に保存します。
+3. 以下のコマンドでインポートします。
+
+   ```bash
+   npm run import -- ./data/cosing.csv
+   ```
+
+動作確認用に、CosIngと同じ列構成の小さなサンプルCSV (`data/sample-cosing.csv`) も同梱しています。
+
+```bash
+npm run import -- ./data/sample-cosing.csv
+```
+
+インポートスクリプト (`scripts/import-csv.ts`) は、CSVの列名(INCI name / CAS No / Function など)を大文字小文字を区別せずに検出し、`Function` の値をもとに簡易的にカテゴリへ振り分けます。マッピングは `prisma/categories.ts` で管理しています。未対応の列名が見つかった場合はエラーメッセージに検出した列名一覧が表示されるので、`HEADER_CANDIDATES` に追記してください。
+
+> 参考サイトの記事文章そのものはコピーせず、公的データベース(CosIngなど)の構造化データ、またはこのプロジェクト用に作成したオリジナルの説明文のみを使用しています。
+
+## データベーススキーマの変更
+
+`prisma/schema.prisma` を編集した後、マイグレーションを作成します。
+
+```bash
+npx prisma migrate dev --name <変更内容の説明>
+```
+
+`Ingredient` テーブルへの変更を含む場合、全文検索用のFTS5仮想テーブル・トリガー(`prisma/migrations/*_ingredient_fts5/migration.sql`)にも影響がないか確認してください。
+
+## Prisma Studio(データの確認・編集)
+
+```bash
+npx prisma studio
+```
+
+ブラウザ上でデータベースの中身を直接確認・編集できます。
+
+## デプロイ(Vercel想定)
+
+1. GitHubリポジトリをVercelに連携します。
+2. Vercelのプロジェクト設定で、環境変数 `DATABASE_URL` を設定します(例: `file:./dev.db`)。
+3. Build Commandを以下のように設定し、デプロイ時にマイグレーションを適用します。
+
+   ```bash
+   npx prisma migrate deploy && npm run build
+   ```
+
+> **注意:** SQLiteはファイルベースのデータベースのため、Vercelのようなサーバーレス環境ではデプロイのたびにファイルシステムがリセットされ、書き込んだデータは永続化されません。本番運用する場合は、Turso・LibSQL・PostgreSQL(Vercel PostgresやNeonなど)といった永続的なデータベースへの切り替えを推奨します。その場合は `prisma/schema.prisma` の `datasource` を対象のDBに合わせて変更し、`npx prisma migrate deploy` でスキーマを反映してください(FTS5はSQLite固有の機能のため、他DBに移行する場合は検索実装 (`lib/search.ts`) も見直してください)。
+
+## ディレクトリ構成
+
+```
+app/
+  page.tsx                 トップページ
+  category/[slug]/page.tsx カテゴリ別一覧ページ
+  ingredient/[id]/page.tsx 成分詳細ページ
+  search/page.tsx          検索結果ページ
+components/                UIコンポーネント
+lib/
+  prisma.ts                Prisma Clientのシングルトン
+  search.ts                FTS5を使った全文検索
+prisma/
+  schema.prisma            DBスキーマ定義
+  seed.ts                  サンプルデータ投入スクリプト
+  categories.ts             カテゴリ定義・Function→カテゴリのマッピング
+  migrations/               マイグレーション(FTS5仮想テーブル・トリガーを含む)
+scripts/
+  import-csv.ts             CosIng CSVインポートスクリプト
+data/
+  sample-cosing.csv          動作確認用のサンプルCSV
+```
