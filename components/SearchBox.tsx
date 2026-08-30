@@ -4,16 +4,18 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 /**
- * Header search box. Submits a normal GET request to /search?q=... so it
- * works even without JavaScript, and pre-fills the current query when
- * already on the search page.
+ * Compact search box shown at the top of the category/ingredient/search
+ * pages, so users can search again without going back to the home page.
+ * Submits a normal GET request to /search?q=... so it works even without
+ * JavaScript, and pre-fills the current query when already on the search
+ * page.
  */
 export default function SearchBox() {
   const searchParams = useSearchParams();
   const [value, setValue] = useState(searchParams.get("q") ?? "");
 
   return (
-    <form action="/search" method="get" className="w-full sm:w-80">
+    <form action="/search" method="get" className="w-full sm:max-w-sm">
       <label htmlFor="search-input" className="sr-only">
         成分名で検索
       </label>

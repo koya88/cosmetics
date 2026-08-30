@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import SearchBox from "@/components/SearchBox";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +42,10 @@ export default async function IngredientPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 flex flex-col gap-6">
+      <Suspense fallback={<div className="h-10 w-full sm:max-w-sm" />}>
+        <SearchBox />
+      </Suspense>
+
       <nav className="text-sm text-slate-400">
         <Link href="/" className="hover:text-emerald-700">
           トップ

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { searchIngredients } from "@/lib/search";
 import IngredientListItem from "@/components/IngredientListItem";
+import SearchBox from "@/components/SearchBox";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +27,10 @@ export default async function SearchPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 flex flex-col gap-6">
+      <Suspense fallback={<div className="h-10 w-full sm:max-w-sm" />}>
+        <SearchBox />
+      </Suspense>
+
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold text-slate-900">検索結果</h1>
         {query ? (

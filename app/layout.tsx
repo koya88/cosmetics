@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { Suspense } from "react";
 import "./globals.css";
-import SearchBox from "@/components/SearchBox";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-white text-slate-800">
         <header className="border-b border-slate-200 bg-white sticky top-0 z-10">
-          <div className="mx-auto max-w-5xl px-4 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto max-w-5xl px-4 py-4">
             <Link href="/" className="shrink-0">
               <span className="text-lg font-bold tracking-tight text-emerald-700">
                 成分データベース
@@ -38,9 +36,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 化粧品成分をかんたん検索
               </span>
             </Link>
-            <Suspense fallback={<div className="h-10 w-full sm:w-80" />}>
-              <SearchBox />
-            </Suspense>
           </div>
         </header>
 
