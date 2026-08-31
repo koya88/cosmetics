@@ -12,6 +12,7 @@ import PointCard from "@/components/ingredient/PointCard";
 import SkinTypeGrid from "@/components/ingredient/SkinTypeGrid";
 import ComparisonTable from "@/components/ingredient/ComparisonTable";
 import FaqAccordion from "@/components/ingredient/FaqAccordion";
+import ProductRanking from "@/components/ingredient/ProductRanking";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -256,6 +257,16 @@ export default async function IngredientPage({
         <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
           <SectionHeading icon="📝">まとめ</SectionHeading>
           <p className="mt-2 leading-relaxed text-emerald-900">{detail.summary}</p>
+        </section>
+      )}
+
+      {/* おすすめの化粧品 TOP3(ページの最後に配置) */}
+      {detail?.recommendedProducts && detail.recommendedProducts.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <SectionHeading icon="🏆">
+            「{ingredient.name}」の悩みにおすすめの化粧品 TOP3
+          </SectionHeading>
+          <ProductRanking items={detail.recommendedProducts} />
         </section>
       )}
 

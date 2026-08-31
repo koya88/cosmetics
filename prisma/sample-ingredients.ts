@@ -94,6 +94,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
             "ヒアルロン酸が肌表面に水分の膜を作るのに対し、グリセリンは水分を引き寄せて抱え込む働きが中心です。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "モイストラボ",
+          productName: "しっとり化粧水",
+          concern: "乾燥によるつっぱり感が気になる人に",
+          reason: "グリセリンを主体にしたシンプル処方で、うるおいを与えてつっぱり感をやわらげます。",
+        },
+        {
+          rank: 2,
+          brand: "ピュアバーム",
+          productName: "モイストクリーム",
+          concern: "季節の変わり目に乾燥しやすい人に",
+          reason: "油分と組み合わせて水分を逃さない設計で、乾燥しやすい季節のケアに向いています。",
+        },
+        {
+          rank: 3,
+          brand: "デイリーケア",
+          productName: "保湿化粧水",
+          concern: "コスパよく毎日保湿したい人に",
+          reason: "価格を抑えつつ基本の保湿ケアができ、続けやすいアイテムです。",
+        },
+      ],
       summary:
         "グリセリンは化粧品の保湿成分の基本ともいえる存在で、安全性と保湿力のバランスに優れています。乾燥が気になる方の毎日のスキンケアに取り入れやすい成分です。",
     },
@@ -171,6 +194,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           answer: "低刺激な成分のため、日常のスキンケアに取り入れやすい成分です。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "アクアリッチ",
+          productName: "ヒアルロン酸美容液",
+          concern: "うるおい不足によるハリの無さが気になる人に",
+          reason: "高濃度のヒアルロン酸Naでうるおいとハリ感を狙う定番タイプです。",
+        },
+        {
+          rank: 2,
+          brand: "モイストヴェール",
+          productName: "うるおいシートマスク",
+          concern: "集中的にうるおいを補いたい人に",
+          reason: "スペシャルケアとして使うことで、乾燥が気になる肌に一気にうるおいを届けます。",
+        },
+        {
+          rank: 3,
+          brand: "デイリー",
+          productName: "保湿オールインワンジェル",
+          concern: "手軽に保湿ケアを済ませたい人に",
+          reason: "化粧水代わりにも使えるオールインワンタイプで、時短ケアにも向いています。",
+        },
+      ],
       summary:
         "ヒアルロン酸Naは高い保水力を持つ定番の保湿成分です。他の保湿成分と組み合わせることで、うるおいのある肌をキープしやすくなります。",
     },
@@ -240,6 +286,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           question: "敏感肌でも使えますか?",
           answer:
             "肌にもともと存在する成分に近いため、比較的敏感肌にも使いやすいとされています。",
+        },
+      ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "バリアケア",
+          productName: "コンセントレートクリーム",
+          concern: "肌がゆらぎやすく乾燥性敏感肌の人に",
+          reason: "セラミド配合でゆらぎがちな肌のバリア機能をサポートします。",
+        },
+        {
+          rank: 2,
+          brand: "セラミドラボ",
+          productName: "オイルブレンド美容液",
+          concern: "乾燥による小じわが気になる人に",
+          reason: "気になる部分に重ねづけしやすいオイル状美容液で、集中ケアに向いています。",
+        },
+        {
+          rank: 3,
+          brand: "センシティブ",
+          productName: "低刺激乳液",
+          concern: "季節の変わり目に肌が揺らぎやすい人に",
+          reason: "刺激を抑えた処方で、肌が敏感になりやすい時期にも使いやすい設計です。",
         },
       ],
       summary:
@@ -317,6 +386,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
             "比較的刺激が少ない成分ですが、高濃度製品は少量から試すことをおすすめします。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "ホワイトラボ",
+          productName: "美白美容液",
+          concern: "シミ・そばかすとハリ不足を同時にケアしたい人に",
+          reason: "ナイアシンアミド配合で、美白ケアとハリ対策を一本で狙えます。",
+        },
+        {
+          rank: 2,
+          brand: "スムースポア",
+          productName: "毛穴引き締めジェル",
+          concern: "毛穴やキメの乱れが気になる人に",
+          reason: "美白以外の働きも報告されている成分を活かした多機能タイプです。",
+        },
+        {
+          rank: 3,
+          brand: "デイリーホワイト",
+          productName: "美白化粧水",
+          concern: "コスパよく毎日美白ケアを続けたい人に",
+          reason: "続けやすい価格帯で、日々のスキンケアに取り入れやすいアイテムです。",
+        },
+      ],
       summary:
         "ナイアシンアミドはメラニンの蓄積を抑える働きが期待される美白成分でありながら、バリア機能やハリへのサポートも報告されている多機能な成分です。",
     },
@@ -380,6 +472,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
         {
           question: "シミが消えますか?",
           answer: "すでにできたシミを消す効果ではなく、新たなシミ・そばかすを予防する成分です。",
+        },
+      ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "薬用ホワイトラボ",
+          productName: "ホワイトニングローション",
+          concern: "シミ・そばかすを予防したい人に",
+          reason: "医薬部外品の美白有効成分配合で、予防ケアに特化した処方です。",
+        },
+        {
+          rank: 2,
+          brand: "サンプロテクト",
+          productName: "UVケア美白美容液",
+          concern: "日焼け対策と美白ケアを両立したい人に",
+          reason: "紫外線対策とセットで使うことで、シミ予防効果をより期待できます。",
+        },
+        {
+          rank: 3,
+          brand: "薬用モイスト",
+          productName: "美白クリーム",
+          concern: "乾燥する時期に美白ケアもしたい人に",
+          reason: "高保湿タイプで、乾燥しやすい季節でも使いやすい美白クリームです。",
         },
       ],
       summary:
@@ -456,6 +571,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           answer: "抗炎症作用があるため、比較的敏感肌にも使いやすいとされています。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "薬用デュアルケア",
+          productName: "美白×肌荒れ対策美容液",
+          concern: "シミと肌荒れを同時にケアしたい人に",
+          reason: "医薬部外品として、美白と肌荒れ対策を一本で狙える処方です。",
+        },
+        {
+          rank: 2,
+          brand: "リフレクリア",
+          productName: "肝斑ケア化粧水",
+          concern: "肝斑が気になる人に",
+          reason: "肝斑が気になる方向けに作られた低刺激処方です。",
+        },
+        {
+          rank: 3,
+          brand: "カームスキン",
+          productName: "鎮静ジェルクリーム",
+          concern: "肌がゆらぎやすい時期のケアをしたい人に",
+          reason: "抗炎症作用を活かし、肌が不安定になりやすい時期のケアに向いています。",
+        },
+      ],
       summary:
         "トラネキサム酸は美白と肌荒れ防止を同時にサポートする成分で、シミ・肝斑ケアの選択肢として使われています。",
     },
@@ -521,6 +659,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           answer: "日焼け後のケア製品にもよく配合される成分です。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "センシティブケア",
+          productName: "鎮静化粧水",
+          concern: "肌が荒れやすい人に",
+          reason: "肌が荒れやすい方向けの低刺激ラインで、日々のケアに取り入れやすい処方です。",
+        },
+        {
+          rank: 2,
+          brand: "サンリペア",
+          productName: "アフターサンジェル",
+          concern: "日焼け後の肌をいたわりたい人に",
+          reason: "日焼け後のほてった肌を落ち着かせたいときに向いています。",
+        },
+        {
+          rank: 3,
+          brand: "リップケアラボ",
+          productName: "低刺激リップクリーム",
+          concern: "唇の荒れが気になる人に",
+          reason: "刺激の少ない処方で、荒れやすい唇のケアに使いやすいアイテムです。",
+        },
+      ],
       summary:
         "アラントインは肌荒れを防ぎ、荒れた肌の回復をサポートする穏やかな成分です。敏感肌や季節の変わり目のケアに取り入れやすい成分です。",
     },
@@ -580,6 +741,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
         {
           question: "どんな製品に入っていることが多い?",
           answer: "医薬部外品のニキビケアラインや、肌荒れ防止をうたう製品によく配合されています。",
+        },
+      ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "薬用クリアラボ",
+          productName: "ニキビケア化粧水",
+          concern: "繰り返すニキビ・肌荒れが気になる人に",
+          reason: "医薬部外品の処方で、ニキビ・肌荒れの予防にアプローチします。",
+        },
+        {
+          rank: 2,
+          brand: "オイルコントロール",
+          productName: "皮脂テカリ防止乳液",
+          concern: "脂性肌でニキビができやすい人に",
+          reason: "皮脂によるテカリを抑えつつ、肌荒れ予防もできる処方です。",
+        },
+        {
+          rank: 3,
+          brand: "薬用スポットケア",
+          productName: "スポットジェル",
+          concern: "気になる部分を集中してケアしたい人に",
+          reason: "気になる部分にピンポイントで使いやすいジェルタイプです。",
         },
       ],
       summary:
@@ -653,6 +837,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           answer: "油分を含む処方が多いため、脂性肌の方は使用感を確認しながら取り入れるのがおすすめです。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "エイジングラボ",
+          productName: "美容オイル",
+          concern: "紫外線ダメージやエイジングが気になる人に",
+          reason: "抗酸化ケアを目的に配合されたオイルで、ダメージが気になる肌に向いています。",
+        },
+        {
+          rank: 2,
+          brand: "サーキュレーション",
+          productName: "血行促進マッサージクリーム",
+          concern: "くすみやハリ不足が気になる人に",
+          reason: "血行促進を目的とした処方で、マッサージ習慣に取り入れやすいアイテムです。",
+        },
+        {
+          rank: 3,
+          brand: "デイガード",
+          productName: "UV美容液(ビタミンE配合)",
+          concern: "日中の紫外線ダメージを防ぎたい人に",
+          reason: "日中の酸化ダメージ対策として、UVケアと一緒に使いやすい設計です。",
+        },
+      ],
       summary:
         "トコフェロール(ビタミンE)は抗酸化作用により肌の酸化ダメージをケアする、エイジングケアの基本ともいえる成分です。",
     },
@@ -723,6 +930,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
             "製品によって推奨タイミングは異なりますが、抗酸化ケアとして朝、ターンオーバーサポートとして夜など、目的に応じて選ばれています。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "Cコンセントレート",
+          productName: "ビタミンC美容液(高濃度タイプ)",
+          concern: "毛穴・ハリ・くすみをまとめてケアしたい人に",
+          reason: "高濃度のビタミンC誘導体で、複数の悩みに同時にアプローチします。",
+        },
+        {
+          rank: 2,
+          brand: "ブライトアップ",
+          productName: "ブライトニング化粧水",
+          concern: "肌の明るい印象を目指したい人に",
+          reason: "導入美容水として使うことで、後続ケアの浸透をサポートします。",
+        },
+        {
+          rank: 3,
+          brand: "ジェントルC",
+          productName: "低濃度ビタミンC美容液",
+          concern: "刺激が心配で試しやすいものを探している人に",
+          reason: "濃度を抑えたマイルドタイプで、ビタミンC初心者でも使いやすい設計です。",
+        },
+      ],
       summary:
         "アスコルビン酸(ビタミンC)は美白とエイジングケアを兼ねる人気の成分で、誘導体化により多くの製品に安定して配合されています。",
     },
@@ -787,6 +1017,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
           answer: "EUの規制では上限1%と定められており、多くの製品はそれより低い濃度で配合されています。",
         },
       ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "シンプルフリー",
+          productName: "低刺激設計化粧水",
+          concern: "防腐剤の種類を確認しながら製品を選びたい人に",
+          reason: "パラベンフリーで、フェノキシエタノールを防腐剤として採用したシンプル処方です。",
+        },
+        {
+          rank: 2,
+          brand: "センシティブライン",
+          productName: "乳液",
+          concern: "添加物をできるだけ抑えたい人に",
+          reason: "添加物を最小限に抑えた設計で、防腐剤の働きを理解して使いたい人に向いています。",
+        },
+        {
+          rank: 3,
+          brand: "ミニマルケア",
+          productName: "無香料保湿クリーム",
+          concern: "シンプルな処方の製品を探している人に",
+          reason: "香料を抑えたシンプル処方で、防腐剤の役割を確認しながら使いやすいアイテムです。",
+        },
+      ],
       summary:
         "フェノキシエタノールは製品の品質を保つために欠かせない防腐剤です。肌への効果を目的とした成分ではありませんが、化粧品の安全な使用を支えています。",
     },
@@ -849,6 +1102,29 @@ export const SAMPLE_INGREDIENTS: SampleIngredient[] = [
         {
           question: "敏感肌でも使えますか?",
           answer: "洗浄力が強いため、敏感肌の方はより低刺激な洗浄成分を使った製品も選択肢になります。",
+        },
+      ],
+      recommendedProducts: [
+        {
+          rank: 1,
+          brand: "クリアウォッシュ",
+          productName: "さっぱり洗顔フォーム",
+          concern: "皮脂・汚れをしっかり落としたい脂性肌の人に",
+          reason: "高い洗浄力・起泡力で、皮脂が気になる肌をすっきり洗い上げます。",
+        },
+        {
+          rank: 2,
+          brand: "スカルプフレッシュ",
+          productName: "クレンジングシャンプー",
+          concern: "頭皮の皮脂・べたつきが気になる人に",
+          reason: "高洗浄タイプで、頭皮のべたつきをしっかり洗い流したい人向けです。",
+        },
+        {
+          rank: 3,
+          brand: "ジェントルウォッシュ",
+          productName: "マイルド洗顔料(乾燥肌向け代替)",
+          concern: "洗浄後の乾燥が気になる人に",
+          reason: "乾燥や刺激が気になる場合は、より穏やかな洗浄成分を使ったこちらもおすすめです。",
         },
       ],
       summary:

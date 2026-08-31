@@ -28,6 +28,19 @@ export type FaqItem = {
   answer: string;
 };
 
+export type RecommendedProduct = {
+  /** 1〜3位 */
+  rank: number;
+  /** 製品名(このプロジェクト用の架空のサンプル名。実在の商品ではありません) */
+  productName: string;
+  /** ブランド名(同上、架空のサンプル) */
+  brand?: string;
+  /** どんな悩みに向くか(検索した成分に関連するユーザーの課題) */
+  concern: string;
+  /** おすすめする理由 */
+  reason: string;
+};
+
 export type IngredientDetail = {
   /** 概要: 1〜2文の要約 */
   overview?: string;
@@ -53,6 +66,8 @@ export type IngredientDetail = {
   relatedIngredients?: RelatedIngredientDiff[];
   /** よくある質問 */
   faq?: FaqItem[];
+  /** この成分でアプローチできる悩みにおすすめの化粧品(上位3件) */
+  recommendedProducts?: RecommendedProduct[];
   /** まとめ */
   summary?: string;
 };
