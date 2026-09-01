@@ -46,6 +46,15 @@ npm run seed
 
 成分詳細ページは、概要・仕組みの図解・メリット/注意点・肌質との相性・類似成分比較・FAQなど、`Ingredient.detail`(JSONカラム、型は `lib/ingredient-detail.ts` の `IngredientDetail`)に登録された内容をもとに表示します。CSVインポートした成分など `detail` が無いものは、`description` / `safetyInfo` を使ったシンプルな表示にフォールバックします。
 
+### 「おすすめの化粧品 TOP3」について
+
+成分詳細ページの最後には、その成分の悩みにアプローチできる**実在の化粧品**を最大3件、`Product` / `IngredientProduct` テーブルから表示します(`prisma/seed-products.ts` にデータを定義)。
+
+- 掲載しているのは実在するブランド・商品で、リンク先は各ブランドの公式サイト等です。当サイトはアフィリエイト・販売は一切行っていません。
+- 商品名・URLはWeb検索で調査したものです。価格・在庫・販売状況・URLは変動するため、正確性を保証するものではありません。掲載内容に誤りがあれば `prisma/seed-products.ts` を修正して `npm run seed` を再実行してください。
+- 同じ商品が複数の成分にひもづくことがあります(例: 実際に複数の有効成分を配合した製品)。`Product.url` を一意キーとして重複登録を防いでいます。
+- 各商品は `/product/[id]` に自サイト内の商品ページを持ち、そこから「商品ページで見る」ボタンで外部の公式サイトへ遷移できます。
+
 ## CSVインポート(CosIngデータの取り込み)
 
 成分データは公的データベースである **[CosIng](https://ec.europa.eu/growth/tools-databases/cosing/)**(欧州委員会 化粧品成分データベース)からダウンロードして取り込むことができます。
@@ -125,17 +134,19 @@ app/
   page.tsx                 トップページ
   category/[slug]/page.tsx カテゴリ別一覧ページ
   ingredient/[id]/page.tsx 成分詳細ページ
+  product/[id]/page.tsx    商品詳細ページ(外部の公式サイトへのリンクを含む)
   search/page.tsx          検索結果ページ
 components/                UIコンポーネント
-  ingredient/                成分詳細ページ用(図解・カード・表など)
+  ingredient/                成分詳細ページ用(図解・カード・表・商品ランキングなど)
 lib/
   prisma.ts                Prisma Clientのシングルトン
   search.ts                FTS5を使った全文検索
   ingredient-detail.ts      成分詳細コンテンツ(IngredientDetail)の型定義
 prisma/
   schema.prisma            DBスキーマ定義
-  seed.ts                  サンプルデータ投入スクリプト(カテゴリ)
+  seed.ts                  サンプルデータ投入スクリプト(カテゴリ・成分・商品)
   sample-ingredients.ts     サンプル成分データ(詳細コンテンツ含む)
+  seed-products.ts          実在の化粧品データ(成分ごとのおすすめTOP3)
   categories.ts             カテゴリ定義・Function→カテゴリのマッピング
   migrations/               マイグレーション(FTS5仮想テーブル・トリガーを含む)
 scripts/

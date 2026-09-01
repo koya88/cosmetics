@@ -39,7 +39,42 @@ model Ingredient {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  recommendedProducts IngredientProduct[]
+
   @@index([categoryId])
   @@index([name])
   @@index([inciName])
+}
+
+// 実在する化粧品(参照用)。アフィリエイトや自社販売は行わず、
+// 「この成分が使われている実際の製品を見てもらう」ための外部リンク集として扱う。
+model Product {
+  id          String   @id @default(cuid())
+  name        String // 商品名
+  brand       String // ブランド名
+  url         String   @unique // 商品を見られる外部URL(公式サイト等)
+  retailer    String? // リンク先(例: 公式サイト, Amazon.co.jp, @cosme)
+  imageUrl    String?
+  description String? // 商品の説明(このプロジェクト用に作成)
+  priceRange  String? // 参考価格帯(テキスト、例: "1,650円前後")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ingredients IngredientProduct[]
+}
+
+// Ingredient ⇔ Product の中間テーブル。1つの成分につき最大3件、
+// 「この成分の悩みにおすすめの化粧品 TOP3」の順位・訴求ポイントを持つ。
+model IngredientProduct {
+  id           String     @id @default(cuid())
+  ingredientId String
+  ingredient   Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  rank         Int // 1〜3位
+  concern      String // この成分でアプローチできるユーザーの悩み
+  reason       String // おすすめ理由
+
+  @@unique([ingredientId, rank])
+  @@index([productId])
 }

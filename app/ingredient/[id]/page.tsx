@@ -20,7 +20,13 @@ export const dynamic = "force-dynamic";
 async function getIngredient(id: string) {
   return prisma.ingredient.findUnique({
     where: { id },
-    include: { category: true },
+    include: {
+      category: true,
+      recommendedProducts: {
+        orderBy: { rank: "asc" },
+        include: { product: true },
+      },
+    },
   });
 }
 
@@ -261,12 +267,12 @@ export default async function IngredientPage({
       )}
 
       {/* おすすめの化粧品 TOP3(ページの最後に配置) */}
-      {detail?.recommendedProducts && detail.recommendedProducts.length > 0 && (
+      {ingredient.recommendedProducts.length > 0 && (
         <section className="flex flex-col gap-3">
           <SectionHeading icon="🏆">
             「{ingredient.name}」の悩みにおすすめの化粧品 TOP3
           </SectionHeading>
-          <ProductRanking items={detail.recommendedProducts} />
+          <ProductRanking items={ingredient.recommendedProducts} />
         </section>
       )}
 

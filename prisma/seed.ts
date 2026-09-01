@@ -12,6 +12,7 @@
 import { PrismaClient, Prisma } from "../app/generated/prisma";
 import { CATEGORIES } from "./categories";
 import { SAMPLE_INGREDIENTS } from "./sample-ingredients";
+import { PRODUCT_LINKS } from "./seed-products";
 
 const prisma = new PrismaClient();
 
@@ -57,8 +58,47 @@ async function main() {
     });
   }
 
+  console.log("Seeding recommended products...");
+  for (const link of PRODUCT_LINKS) {
+    const ingredient = await prisma.ingredient.findUnique({
+      where: { inciName: link.ingredientInciName },
+    });
+    if (!ingredient) {
+      console.warn(
+        `  skip: no ingredient with inciName "${link.ingredientInciName}" (rank ${link.rank})`
+      );
+      continue;
+    }
+
+    // Products are de-duplicated by URL: the same real product can be
+    // linked from more than one ingredient (see prisma/seed-products.ts).
+    const product = await prisma.product.upsert({
+      where: { url: link.product.url },
+      update: link.product,
+      create: link.product,
+    });
+
+    await prisma.ingredientProduct.upsert({
+      where: {
+        ingredientId_rank: { ingredientId: ingredient.id, rank: link.rank },
+      },
+      update: {
+        productId: product.id,
+        concern: link.concern,
+        reason: link.reason,
+      },
+      create: {
+        ingredientId: ingredient.id,
+        productId: product.id,
+        rank: link.rank,
+        concern: link.concern,
+        reason: link.reason,
+      },
+    });
+  }
+
   console.log(
-    `Done. Seeded ${CATEGORIES.length} categories and ${SAMPLE_INGREDIENTS.length} ingredients.`
+    `Done. Seeded ${CATEGORIES.length} categories, ${SAMPLE_INGREDIENTS.length} ingredients, and ${PRODUCT_LINKS.length} product recommendations.`
   );
 }
 
