@@ -5,6 +5,33 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 
 export type RankedProduct = IngredientProduct & { product: Product };
 
+function ProductThumbnail({ product }: { product: Product }) {
+  if (product.imageUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={product.imageUrl}
+        alt={product.name}
+        className="h-16 w-16 shrink-0 rounded-lg border border-slate-100 object-cover"
+      />
+    );
+  }
+  // No photo registered yet — a plain placeholder instead of a broken image.
+  return (
+    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-slate-300">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="h-7 w-7"
+        aria-hidden
+      >
+        <path d="M4 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H4Zm0 2h16v7.59l-3.3-3.3a1 1 0 0 0-1.4 0L11 15.59l-2.3-2.3a1 1 0 0 0-1.4 0L4 16.59V7Zm4 3a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+      </svg>
+    </div>
+  );
+}
+
 /**
  * "この成分の悩みにおすすめの化粧品 TOP3" ranking list. Each entry links
  * to this site's own /product/[id] page, which in turn links out to the
@@ -22,9 +49,10 @@ export default function ProductRanking({ items }: { items: RankedProduct[] }) {
           href={`/product/${item.product.id}`}
           className="flex gap-4 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-emerald-300 hover:bg-emerald-50/40"
         >
-          <div className="flex w-12 shrink-0 flex-col items-center justify-center text-2xl">
+          <div className="flex w-8 shrink-0 flex-col items-center justify-center text-2xl">
             {MEDALS[item.rank - 1] ?? `${item.rank}位`}
           </div>
+          <ProductThumbnail product={item.product} />
           <div className="flex flex-1 flex-col gap-1">
             <p className="text-xs font-medium text-emerald-600">{item.concern}</p>
             <p className="font-semibold text-slate-900">
